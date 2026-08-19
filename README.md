@@ -28,6 +28,27 @@ macOS 메시지 앱에 새로 도착한 문자에서 인증번호와 `PW` 값을
 
 비밀번호는 메뉴에서 일부 가려서 표시하고, 메뉴 항목을 클릭할 때 원문을 클립보드에 복사합니다.
 
+## 독립 앱 만들기
+
+다음 Gradle 작업을 실행하면 IntelliJ 없이 실행 가능한 앱이 생성됩니다.
+
+```bash
+./gradlew clean test packageApp
+```
+
+생성 위치:
+
+```text
+build/package/CodeClip.app
+```
+
+`CodeClip.app`을 `/Applications`로 옮긴 뒤 시스템 설정의 다음 두 곳에서 설정합니다.
+
+1. 개인정보 보호 및 보안 → 전체 디스크 접근 권한 → CodeClip 허용
+2. 일반 → 로그인 항목 및 확장 프로그램 → 로그인 시 열기 → CodeClip 추가
+
+IntelliJ에서 실행할 때 받은 전체 디스크 접근 권한은 독립된 `CodeClip.app`에 승계되지 않으므로 앱을 별도로 허용해야 합니다.
+
 ## 제한 사항
 
 - Apple은 수신 메시지를 읽는 공개 API를 제공하지 않으므로 Messages 내부 DB 구조가 변경되면 수정이 필요할 수 있습니다.
